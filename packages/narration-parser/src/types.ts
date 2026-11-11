@@ -51,3 +51,19 @@ export interface ParsedNarration {
   /** Set when `source` is `rule`. */
   ruleId?: string;
 }
+
+/** The direction each category implies; `other` has none, so it is absent. */
+export const CATEGORY_DIRECTION: Readonly<Partial<Record<Category, 'debit' | 'credit'>>> = {
+  salary: 'credit',
+  transfer_in: 'credit',
+  loan_disbursement: 'credit',
+  reversal: 'credit',
+  transfer_out: 'debit',
+  pos: 'debit',
+  atm: 'debit',
+  airtime_data: 'debit',
+  bill: 'debit',
+  betting: 'debit',
+  loan_repayment: 'debit',
+  bank_charge: 'debit',
+};
