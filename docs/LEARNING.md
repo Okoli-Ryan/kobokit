@@ -521,3 +521,30 @@ One entry per new concept. Template:
 
 - **Gotchas:** Accuracy is dominated by the biggest categories; always read per-category numbers. Synthetic data written by the same person (or the same vocabulary) as the rules leaks the answer: near-100% is expected and proves little about real data. Report an unmatched narration as wrong, not as skipped. Costs from token counts are estimates until you read real usage from the API.
 - **Interview questions:** Why might 97% accuracy hide a broken category? What is data leakage here and how would you get an honest number? How would you decide the confidence threshold from data?
+
+## Why rules first beats LLM first
+
+- **Analogy:** A vending machine and a smart cashier. The machine gives the same snack for the same coin, instantly, for free, and you can read its wiring. The cashier handles requests the machine cannot, but is slower, costs money per customer and sometimes improvises. You put the machine at the front of the queue and send only the odd requests to the cashier.
+- **Minimal example:**
+
+  ```ts
+  const [fast, slow] = [parseNarration(text, ctx), undefined]; // rules: microseconds, deterministic, free
+  // only when fast.confidence < 0.75 does parseNarrations call the model (one call per 50 narrations)
+  ```
+
+- **Gotchas:** Rules-first only pays off if most traffic is boilerplate, so measure the share handled by rules (the eval does). Rules fail silently on wording they have never seen, which is why the threshold and the model fallback exist. A model-first design is easier to start and harder to test, audit and cost; its answers can change when the provider updates the model.
+- **Interview questions:** When would you flip to model-first? How do you know the rules' share of traffic? What does determinism give you in a financial setting (audit trail, reproducible disputes)?
+
+## What "confidence" means on each path
+
+- **Analogy:** A referee citing a rulebook clause versus a witness saying "I'm pretty sure". The first tells you how precisely the clause fits (a clause that names the exact situation scores high); the second is a feeling nobody has checked against reality.
+- **Minimal example:**
+
+  ```ts
+  // rule: 'pos.purchase' -> 0.95 means "a precise pattern", not "right 95% of the time"
+  // model: says 0.99 -> clamped to 0.85, so it can never outrank a precise rule
+  // model contradicts the debit column ("salary" on a debit) -> category 'other', at most 0.3
+  ```
+
+- **Gotchas:** Neither number is a calibrated probability; calibration means checking that "0.8" is right about 80% of the time on labelled data, which this package does not claim. Numbers from two different sources are only comparable if you impose a scale (tiers for rules, a cap for the model). Comparing a rule's 0.9 to a model's 0.9 as if they were equal is the classic mistake.
+- **Interview questions:** How would you calibrate these on real data? Why cap the model's confidence? What would you change to choose the threshold from data instead of fixing it at 0.75?
