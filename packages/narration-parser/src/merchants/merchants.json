@@ -1,0 +1,40 @@
+{
+  "todo": "TODO: replace every placeholder with brands you have verified yourself. Do not add a brand from memory. Set verified to true only when the note says where the evidence came from.",
+  "merchants": [
+    {
+      "name": "PLACEHOLDER LENDER",
+      "kind": "lender",
+      "aliases": ["PLACEHOLDER LENDER", "PLACEHOLDERLEND"],
+      "verified": false,
+      "note": "PLACEHOLDER. Not a real brand. A real entry should say how it was identified, e.g. 'seen as the counterparty on N redacted statements, confirmed against the lender's own website'."
+    },
+    {
+      "name": "PLACEHOLDER BOOKIE",
+      "kind": "betting",
+      "aliases": ["PLACEHOLDER BOOKIE", "PLACEHOLDERBET"],
+      "verified": false,
+      "note": "PLACEHOLDER. Not a real brand. TODO: add verified betting brands and the narration spellings they appear under."
+    },
+    {
+      "name": "PLACEHOLDER UTILITY",
+      "kind": "utility",
+      "aliases": ["PLACEHOLDER UTILITY"],
+      "verified": false,
+      "note": "PLACEHOLDER. Not a real biller. TODO: add verified electricity, water, TV and internet billers."
+    },
+    {
+      "name": "PLACEHOLDER TELCO",
+      "kind": "telco",
+      "aliases": ["PLACEHOLDER TELCO"],
+      "verified": false,
+      "note": "PLACEHOLDER. Not a real network. TODO: add verified mobile networks for airtime and data."
+    },
+    {
+      "name": "PLACEHOLDER BANK",
+      "kind": "bank",
+      "aliases": ["PLACEHOLDER BANK"],
+      "verified": false,
+      "note": "PLACEHOLDER. Not a real bank. TODO: add verified bank names and the abbreviations narrations use for them."
+    }
+  ]
+}

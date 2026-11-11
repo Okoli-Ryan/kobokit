@@ -1,3 +1,4 @@
+import type { MerchantKind } from '../merchants/schema';
 import type { Category, Channel, Direction, ParseContext } from '../types';
 
 export interface RuleExample {
@@ -21,6 +22,8 @@ export interface Rule {
   readonly confidence: number;
   /** Fixed by the category (a salary credits). A context that disagrees rules the rule out. */
   readonly direction?: Exclude<Direction, 'unknown'>;
+  /** The rule applies only when a known merchant of this kind is named; it becomes the counterparty. */
+  readonly merchantKind?: MerchantKind;
   readonly examples: readonly RuleExample[];
   /** Narrations this rule must NOT match; guards against patterns that are too greedy. */
   readonly nonExamples?: readonly string[];
