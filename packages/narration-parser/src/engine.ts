@@ -14,6 +14,7 @@ function clean(value: string | undefined): string | undefined {
 }
 
 function contradicts(rule: Rule, ctx: ParseContext): boolean {
+  if (rule.needsDirection && ctx.direction === undefined) return true;
   return (
     rule.direction !== undefined && ctx.direction !== undefined && rule.direction !== ctx.direction
   );

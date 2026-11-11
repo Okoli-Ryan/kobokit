@@ -22,6 +22,8 @@ export interface Rule {
   readonly confidence: number;
   /** Fixed by the category (a salary credits). A context that disagrees rules the rule out. */
   readonly direction?: Exclude<Direction, 'unknown'>;
+  /** Skip the rule unless the caller says the direction, for patterns that are ambiguous without it. */
+  readonly needsDirection?: boolean;
   /** The rule applies only when a known merchant of this kind is named; it becomes the counterparty. */
   readonly merchantKind?: MerchantKind;
   readonly examples: readonly RuleExample[];

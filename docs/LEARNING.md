@@ -433,3 +433,18 @@ One entry per new concept. Template:
 
 - **Gotchas:** A regex with the `g` or `y` flag keeps state between calls, so a shared rule matches only every other time. `defineRule` rejects those flags. Highest-confidence-wins needs a deterministic tie-break, or two rules with equal confidence make output depend on array order by accident (here the order is the documented tie-break).
 - **Interview questions:** Why are rules data and not code? How do you stop two overlapping rules fighting? What does confidence mean when you assign it by hand?
+
+## Rule conflicts: test the registry, not just each rule
+
+- **Analogy:** Each referee knows their own rulebook perfectly. The bug only shows when two referees blow the whistle on the same play and nobody has said whose call stands.
+- **Minimal example:**
+
+  ```ts
+  // Alone, each rule passes its own examples. Together:
+  matchRules(RULES, 'TRANSFER FROM PLACEHOLDER LENDER /123', { direction: 'credit' });
+  // transfer_in.from (0.9) beat loan_disbursement.lender_name (0.85): wrong.
+  // Fix: a named merchant is stronger evidence, so it scores 0.92.
+  ```
+
+- **Gotchas:** Confidence numbers are only comparable if they follow a scale you wrote down (here: structure, keyword, pattern, weak). Optional regex groups and lazy quantifiers (`.+?`) behave differently at the end of a pattern (`$`) than in the middle. Merchant-only rules (`/^/` plus a merchant list) look odd but keep the brand list as data.
+- **Interview questions:** How do you know two rules do not conflict? Why is first-match-wins worse than highest-confidence-wins? What breaks if confidences are not on a shared scale?
