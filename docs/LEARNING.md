@@ -494,3 +494,17 @@ One entry per new concept. Template:
 
 - **Gotchas:** A key that is too specific never hits; too loose returns wrong answers. Anything the answer depends on belongs in the key (direction does, because the direction guard reads it). Anything that varies per line and is copied into the output (a reference) must not be cached. Without a size limit a long-running process leaks memory, and an in-memory cache does not survive a restart or span servers.
 - **Interview questions:** How do you choose a cache key? What goes wrong if two different inputs share a key? When would you invalidate entries, for example after changing the prompt or model? (Here: a new prompt or model means a new cache, since the key does not include them.)
+
+## Recorded fixtures: testing an LLM path without the LLM
+
+- **Analogy:** A flight simulator replays real instrument readings so the pilot practises without leaving the ground. A recorded fixture replays a real model reply so the test exercises your code without paying, waiting, or depending on the weather.
+- **Minimal example:**
+
+  ```ts
+  // record once, with a key (pnpm record-fixture --live): saves { system, user, reply }
+  const client = createReplayClient(recording); // in CI: finds the entry whose request text matches
+  await parseNarrations(inputs, { client }); // a changed prompt = no match = a loud failure
+  ```
+
+- **Gotchas:** A recording goes stale when the prompt changes; matching on the exact request text turns that into a failing test instead of a quiet pass. A recording proves your plumbing and parsing, not that the model is accurate today: that is what the eval is for. Never record secrets or real customer text. A hand-made "recording" must be labelled as such.
+- **Interview questions:** What does a recorded test prove and not prove? How do you notice a stale recording? Why not call the real API in CI (cost, flakiness, secrets, rate limits)?

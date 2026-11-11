@@ -41,7 +41,8 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "check-package": "publint && attw --pack ."
+    "check-package": "publint && attw --pack .",
+    "record-fixture": "node scripts/record-fixture.mjs"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "catalog:",
@@ -49,6 +50,7 @@
     "@kobokit/tsconfig": "workspace:*",
     "@types/node": "catalog:",
     "eslint": "catalog:",
+    "openai": "^7.55.0",
     "publint": "catalog:",
     "tsdown": "catalog:",
     "typescript": "catalog:",
