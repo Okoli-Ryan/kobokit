@@ -9,6 +9,7 @@ export {
   type MerchantKind,
 } from './merchants';
 export { cacheKey, normalise } from './normalise';
+export { createParser, parseNarration, type Parser, type ParserOptions } from './parse';
 export { RULES } from './rules';
 export { assertUniqueIds, defineRule, type Rule, type RuleExample } from './rules/rule';
 export {
