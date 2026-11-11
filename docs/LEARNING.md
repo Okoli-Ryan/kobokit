@@ -418,3 +418,18 @@ One entry per new concept. Template:
 
 - **Gotchas:** Standard fonts only cover WinAnsi characters, so something like the naira sign (₦) would throw or need an embedded font. A parser sees text items and coordinates, not tables: columns are inferred from x positions. Shrink-to-fit text still extracts as one item. Our PDFs have no scanned variant; parsers that need OCR must be tested with a separate dataset.
 - **Interview questions:** How would you tell the two apart programmatically? Why does a scanned statement raise fraud and accuracy risk? What does OCR add to a pipeline's error budget?
+
+## Rules as data, and the regex `lastIndex` trap
+
+- **Analogy:** A rule engine is a mail-sorting room. Each pigeonhole (rule) has a label saying what goes in it; the sorter never changes when you add a pigeonhole.
+- **Minimal example:**
+
+  ```ts
+  const re = /ATM/g;
+  re.test('ATM WDL'); // true
+  re.test('ATM WDL'); // false: lastIndex moved past the first match
+  const rule = defineRule({ id: 'atm.wdl', pattern: /\bATM WDL\b/ /* ... */ });
+  ```
+
+- **Gotchas:** A regex with the `g` or `y` flag keeps state between calls, so a shared rule matches only every other time. `defineRule` rejects those flags. Highest-confidence-wins needs a deterministic tie-break, or two rules with equal confidence make output depend on array order by accident (here the order is the documented tie-break).
+- **Interview questions:** Why are rules data and not code? How do you stop two overlapping rules fighting? What does confidence mean when you assign it by hand?
