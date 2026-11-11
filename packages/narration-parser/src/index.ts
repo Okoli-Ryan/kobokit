@@ -19,6 +19,15 @@ export type { LlmClient, LlmReply, LlmRequest, LlmUsage } from './llm/client';
 export { CONTRADICTION_CAP, LLM_CONFIDENCE_CAP } from './llm/guard';
 export { buildUserPrompt, MAX_NARRATION_LENGTH, SYSTEM_PROMPT, type LlmItem } from './llm/prompt';
 export { batchJsonSchema, batchResponseSchema, type BatchResponse } from './llm/schema';
+export { createMemoryCache, type NarrationCache } from './cache';
+export {
+  DEFAULT_THRESHOLD,
+  MAX_BATCH_SIZE,
+  parseNarrations,
+  type BatchEvent,
+  type NarrationInput,
+  type ParseManyOptions,
+} from './parse-many';
 export { createParser, parseNarration, type Parser, type ParserOptions } from './parse';
 export { RULES } from './rules';
 export { assertUniqueIds, defineRule, type Rule, type RuleExample } from './rules/rule';

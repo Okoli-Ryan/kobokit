@@ -480,3 +480,17 @@ One entry per new concept. Template:
 
 - **Gotchas:** No prompt wording is a guarantee, so keep a layer the text cannot reach: a closed schema (category is an enum), id checks, and a deterministic check against facts you already know. A blocklist of phrases always loses. The worst outcome here is a wrong label, not an action, because the model has no tools.
 - **Interview questions:** Why is a delimiter not enough on its own? What would change if the model could call tools? How would you test this?
+
+## Caching and what the key hides
+
+- **Analogy:** A cache is a notepad by the phone. If the same question comes again you read the answer off the pad instead of calling the expert (and paying for the call). The danger is a notepad entry written for one question being read out for a slightly different one.
+- **Minimal example:**
+
+  ```ts
+  cacheKeyFor('ATM WDL 12345678', { direction: 'debit' }); // 'debit|ATM WDL #'
+  cacheKeyFor('atm  wdl 87654321', { direction: 'debit' }); // same key: one model call serves both
+  // ...but the cached answer must not carry reference 12345678 onto the second line.
+  ```
+
+- **Gotchas:** A key that is too specific never hits; too loose returns wrong answers. Anything the answer depends on belongs in the key (direction does, because the direction guard reads it). Anything that varies per line and is copied into the output (a reference) must not be cached. Without a size limit a long-running process leaks memory, and an in-memory cache does not survive a restart or span servers.
+- **Interview questions:** How do you choose a cache key? What goes wrong if two different inputs share a key? When would you invalidate entries, for example after changing the prompt or model? (Here: a new prompt or model means a new cache, since the key does not include them.)
