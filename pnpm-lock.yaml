@@ -327,6 +327,9 @@ importers:
       '@kobokit/eslint-config':
         specifier: workspace:*
         version: link:../eslint-config
+      '@kobokit/statement-generator':
+        specifier: workspace:*
+        version: link:../statement-generator
       '@kobokit/tsconfig':
         specifier: workspace:*
         version: link:../tsconfig

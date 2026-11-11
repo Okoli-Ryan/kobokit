@@ -508,3 +508,16 @@ One entry per new concept. Template:
 
 - **Gotchas:** A recording goes stale when the prompt changes; matching on the exact request text turns that into a failing test instead of a quiet pass. A recording proves your plumbing and parsing, not that the model is accurate today: that is what the eval is for. Never record secrets or real customer text. A hand-made "recording" must be labelled as such.
 - **Interview questions:** What does a recorded test prove and not prove? How do you notice a stale recording? Why not call the real API in CI (cost, flakiness, secrets, rate limits)?
+
+## Evaluating a classifier: recall, precision and the leakage trap
+
+- **Analogy:** A metal detector. Recall is how much of the buried treasure it finds; precision is how many of its beeps were actually treasure. A detector tuned to beep at everything has perfect recall and useless precision. And if you test it only on treasure you buried yourself, in the spot you already know, the score tells you about your memory, not the detector.
+- **Minimal example:**
+
+  ```ts
+  // truth: betting x100. Parser says betting x52, other x48.
+  // recall(betting) = 52 / 100 = 52%      precision(betting) = 52 / 52 = 100%
+  ```
+
+- **Gotchas:** Accuracy is dominated by the biggest categories; always read per-category numbers. Synthetic data written by the same person (or the same vocabulary) as the rules leaks the answer: near-100% is expected and proves little about real data. Report an unmatched narration as wrong, not as skipped. Costs from token counts are estimates until you read real usage from the API.
+- **Interview questions:** Why might 97% accuracy hide a broken category? What is data leakage here and how would you get an honest number? How would you decide the confidence threshold from data?

@@ -42,11 +42,13 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "check-package": "publint && attw --pack .",
-    "record-fixture": "node scripts/record-fixture.mjs"
+    "record-fixture": "node scripts/record-fixture.mjs",
+    "eval": "node scripts/eval.mjs"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "catalog:",
     "@kobokit/eslint-config": "workspace:*",
+    "@kobokit/statement-generator": "workspace:*",
     "@kobokit/tsconfig": "workspace:*",
     "@types/node": "catalog:",
     "eslint": "catalog:",

@@ -1,0 +1,110 @@
+{
+  "todo": "Eval-only. Invented names the statement generator uses, so the eval can show how the parser does once the brand list is filled in.",
+  "merchants": [
+    {
+      "name": "PEBBLE CREDIT",
+      "kind": "lender",
+      "aliases": ["PEBBLE CREDIT"],
+      "verified": false,
+      "note": "FICTIONAL name from the statement-generator pools (LENDERS). Eval fixture only; not a real brand."
+    },
+    {
+      "name": "LANTERN LOANS",
+      "kind": "lender",
+      "aliases": ["LANTERN LOANS"],
+      "verified": false,
+      "note": "FICTIONAL name from the statement-generator pools (LENDERS). Eval fixture only; not a real brand."
+    },
+    {
+      "name": "MANGO FINANCE",
+      "kind": "lender",
+      "aliases": ["MANGO FINANCE"],
+      "verified": false,
+      "note": "FICTIONAL name from the statement-generator pools (LENDERS). Eval fixture only; not a real brand."
+    },
+    {
+      "name": "RIVET LEND",
+      "kind": "lender",
+      "aliases": ["RIVET LEND"],
+      "verified": false,
+      "note": "FICTIONAL name from the statement-generator pools (LENDERS). Eval fixture only; not a real brand."
+    },
+    {
+      "name": "COWRIE QUICKCASH",
+      "kind": "lender",
+      "aliases": ["COWRIE QUICKCASH"],
+      "verified": false,
+      "note": "FICTIONAL name from the statement-generator pools (LENDERS). Eval fixture only; not a real brand."
+    },
+    {
+      "name": "LUCKYKITE BET",
+      "kind": "betting",
+      "aliases": ["LUCKYKITE BET"],
+      "verified": false,
+      "note": "FICTIONAL name from the statement-generator pools (BOOKIES). Eval fixture only; not a real brand."
+    },
+    {
+      "name": "TIGERSTAKE",
+      "kind": "betting",
+      "aliases": ["TIGERSTAKE"],
+      "verified": false,
+      "note": "FICTIONAL name from the statement-generator pools (BOOKIES). Eval fixture only; not a real brand."
+    },
+    {
+      "name": "GOLDDRAW SPORTS",
+      "kind": "betting",
+      "aliases": ["GOLDDRAW SPORTS"],
+      "verified": false,
+      "note": "FICTIONAL name from the statement-generator pools (BOOKIES). Eval fixture only; not a real brand."
+    },
+    {
+      "name": "GRIDPOWER ELECTRICITY",
+      "kind": "utility",
+      "aliases": ["GRIDPOWER ELECTRICITY"],
+      "verified": false,
+      "note": "FICTIONAL name from the statement-generator pools (BILLERS). Eval fixture only; not a real brand."
+    },
+    {
+      "name": "CABLEBOX TV",
+      "kind": "utility",
+      "aliases": ["CABLEBOX TV"],
+      "verified": false,
+      "note": "FICTIONAL name from the statement-generator pools (BILLERS). Eval fixture only; not a real brand."
+    },
+    {
+      "name": "CLEARWATER UTILITIES",
+      "kind": "utility",
+      "aliases": ["CLEARWATER UTILITIES"],
+      "verified": false,
+      "note": "FICTIONAL name from the statement-generator pools (BILLERS). Eval fixture only; not a real brand."
+    },
+    {
+      "name": "NETLINE INTERNET",
+      "kind": "utility",
+      "aliases": ["NETLINE INTERNET"],
+      "verified": false,
+      "note": "FICTIONAL name from the statement-generator pools (BILLERS). Eval fixture only; not a real brand."
+    },
+    {
+      "name": "SUNRISE MOBILE",
+      "kind": "telco",
+      "aliases": ["SUNRISE MOBILE"],
+      "verified": false,
+      "note": "FICTIONAL name from the statement-generator pools (TELCOS). Eval fixture only; not a real brand."
+    },
+    {
+      "name": "KITE TELECOM",
+      "kind": "telco",
+      "aliases": ["KITE TELECOM"],
+      "verified": false,
+      "note": "FICTIONAL name from the statement-generator pools (TELCOS). Eval fixture only; not a real brand."
+    },
+    {
+      "name": "ORBIT NET",
+      "kind": "telco",
+      "aliases": ["ORBIT NET"],
+      "verified": false,
+      "note": "FICTIONAL name from the statement-generator pools (TELCOS). Eval fixture only; not a real brand."
+    }
+  ]
+}
