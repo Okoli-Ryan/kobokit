@@ -6,6 +6,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import process from 'node:process';
 import { URL, fileURLToPath } from 'node:url';
 import { parseNarrations } from '../dist/index.mjs';
+import { loadEnv } from './load-env.mjs';
 import { createOpenAiClient } from './openai-client.mjs';
 
 const here = (path) => fileURLToPath(new URL(path, import.meta.url));
@@ -42,13 +43,7 @@ function stubClient() {
   };
 }
 
-if (live) {
-  try {
-    process.loadEnvFile(here('../../../.env'));
-  } catch {
-    // no .env file: fall back to variables already in the environment
-  }
-}
+if (live) loadEnv();
 const inner = live ? createOpenAiClient() : stubClient();
 const entries = [];
 const recorder = {

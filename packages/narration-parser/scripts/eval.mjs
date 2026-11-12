@@ -16,6 +16,7 @@ import {
 } from '../dist/index.mjs';
 import { formatRun } from './eval-report.mjs';
 import { approxTokens, estimateCostUsd, readPrices, score } from './eval-score.mjs';
+import { loadEnv } from './load-env.mjs';
 import { createOpenAiClient } from './openai-client.mjs';
 
 const here = (path) => fileURLToPath(new URL(path, import.meta.url));
@@ -118,13 +119,7 @@ async function runMode(title, rows, parser) {
   };
 }
 
-if (values.live) {
-  try {
-    process.loadEnvFile(here('../../../.env'));
-  } catch {
-    // no .env file: use the variables already set
-  }
-}
+if (values.live) loadEnv();
 const rows = buildDataset();
 const fictional = parseMerchants(
   JSON.parse(readFileSync(here('../eval/merchants.fictional.json'), 'utf8')),
