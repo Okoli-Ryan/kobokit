@@ -6,7 +6,8 @@ import { createReplayClient, type Recording } from './helpers/replay-client';
 interface Case {
   narration: string;
   ctx: ParseContext;
-  expected: Category;
+  /** Only for rule-handled lines: a model's answers are recorded, not hand-labelled. */
+  expected?: Category;
   source: 'rule' | 'llm';
 }
 
@@ -26,9 +27,26 @@ describe('recorded-fixture integration (no live API)', () => {
       onBatch: (event) => events.push(event),
     });
 
-    expect(results.map((r) => r.category)).toEqual(cases.map((c) => c.expected));
+    cases.forEach((c, i) => {
+      if (c.source === 'rule') expect(results[i]?.category).toBe(c.expected);
+    });
     expect(results.map((r) => r.source)).toEqual(cases.map((c) => c.source));
     expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
+  it('carries each recorded model answer through, capped and tagged as llm', async () => {
+    const results = await parseNarrations(cases, { client: createReplayClient(recording) });
+    const reply = recording.entries[0]?.reply;
+    const recorded =
+      reply?.kind === 'ok'
+        ? (reply.content as { results: { id: number; category: string }[] }).results
+        : [];
+    const fromModel = results.filter((r) => r.source === 'llm');
+    expect(fromModel).toHaveLength(recorded.length);
+    fromModel.forEach((result, i) => {
+      expect(result.category).toBe(recorded[i]?.category);
+      expect(result.confidence).toBeLessThanOrEqual(0.85);
+    });
   });
 
   it('makes one call for the whole batch, and only for the narrations the rules could not handle', async () => {

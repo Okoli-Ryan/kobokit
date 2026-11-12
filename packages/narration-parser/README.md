@@ -175,16 +175,16 @@ A narration is text a stranger can influence (for example a transfer description
 
 `pnpm build && pnpm --filter @kobokit/narration-parser eval` scores the parser against synthetic statements from `@kobokit/statement-generator`, whose categories are known. It reports recall and precision per category, the share handled by rules, model calls per 100 narrations and an estimated cost. By default it calls no API: the call count depends only on the rules, de-duplication and batch size, so it is projected exactly, and tokens are approximated at four characters each. `--live` runs your real model. Cost appears only if you set `OPENAI_PRICE_INPUT_PER_MTOK` and `OPENAI_PRICE_OUTPUT_PER_MTOK`.
 
-Latest committed run ([eval/results.md](eval/results.md)): 20 statements, 6 months each, 5,503 narrations, seed `eval`, no model called.
+Latest committed run ([eval/results.md](eval/results.md)): 20 statements, 6 months each, 5,503 narrations, seed `eval`, model `gpt-4.1-mini` for the fallback (a real run on 2026-11-12; model output varies slightly between runs).
 
-| Configuration                              | Handled by rules | Rules-only accuracy | Model calls per 100 narrations |
-| ------------------------------------------ | ---------------: | ------------------: | -----------------------------: |
-| Shipped placeholder merchants only         |            96.5% |               97.0% |          0.02 (15 unique sent) |
-| Generator's fictional brands added to list |           100.0% |              100.0% |                              0 |
+| Configuration                              | Handled by rules | Rules-only accuracy | With model fallback | Model calls per 100 narrations |
+| ------------------------------------------ | ---------------: | ------------------: | ------------------: | -----------------------------: |
+| Shipped placeholder merchants only         |            96.5% |               97.0% |               98.7% |          0.02 (15 unique sent) |
+| Generator's fictional brands added to list |           100.0% |              100.0% |              100.0% |                              0 |
 
 With placeholders only, betting recall is 52%: a transfer to a bookie looks like any other transfer until the brand is on the list, which is the point of the merchant file.
 
-**Read these numbers as an upper bound, not as accuracy.** The rules were written from generic banking vocabulary that the generator's invented templates also use, so near-perfect scores on synthetic data say little about real narrations. The honest test needs redacted real narrations (TODO). The model path has not been measured live: the committed recording used by the integration test is a labelled synthetic placeholder until you run `record-fixture --live`.
+**Read these numbers as an upper bound, not as accuracy.** The rules were written from generic banking vocabulary that the generator's invented templates also use, so near-perfect scores on synthetic data say little about real narrations. The honest test needs redacted real narrations (TODO). The model figure is one run of one small model on 15 unique narrations (1 call, 822 tokens in and about 570 out), so it shows the fallback works end to end, not how accurate a model is in general. Betting recall rose from 52% to 78.9%, not 100%: lines like `TRANSFER TO <bookie>` match the generic transfer rule confidently, so they never reach the model. A confidently wrong rule is not rescued by the fallback; the merchant list is the fix. The recording used by the integration test is a real one from the same model.
 
 ## Known limits
 
