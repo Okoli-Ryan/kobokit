@@ -54,7 +54,19 @@ const recorder = {
   },
 };
 
-await parseNarrations(inputs, { client: recorder });
+const failures = [];
+await parseNarrations(inputs, {
+  client: recorder,
+  onBatch: ({ outcome }) => {
+    if (!outcome.ok) failures.push(`${outcome.reason}: ${outcome.message}`);
+  },
+});
+// Never overwrite a good recording with an empty or partial one.
+if (failures.length > 0 || entries.length === 0) {
+  process.stderr.write(`Recording failed, fixture left unchanged.\n${failures.join('\n')}\n`);
+  process.exitCode = 1;
+  throw new Error('recording failed');
+}
 const meta = live
   ? { mode: 'live', model: process.env.OPENAI_MODEL, recordedAt: new Date().toISOString() }
   : {
