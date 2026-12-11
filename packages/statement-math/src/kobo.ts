@@ -12,7 +12,8 @@ export function kobo(value: number): Kobo {
   if (!Number.isSafeInteger(value)) {
     throw new RangeError(`Kobo must be a safe integer, got ${value}`);
   }
-  return value as Kobo;
+  // -0 is a safe integer but prints as "-0" and fails Object.is(x, 0): fold it into plain 0.
+  return (value === 0 ? 0 : value) as Kobo;
 }
 
 export function naira(wholeNaira: number): Kobo {

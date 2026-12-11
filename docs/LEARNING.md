@@ -548,3 +548,17 @@ One entry per new concept. Template:
 
 - **Gotchas:** Neither number is a calibrated probability; calibration means checking that "0.8" is right about 80% of the time on labelled data, which this package does not claim. Numbers from two different sources are only comparable if you impose a scale (tiers for rules, a cap for the model). Comparing a rule's 0.9 to a model's 0.9 as if they were equal is the classic mistake.
 - **Interview questions:** How would you calibrate these on real data? Why cap the model's confidence? What would you change to choose the threshold from data instead of fixing it at 0.75?
+
+## Rounding money: one rule, applied once
+
+- **Analogy:** Splitting a restaurant bill: you can only pay in whole coins. If you round every item separately you will often be off by a few coins at the end; if you add the exact amounts and round once, you are never more than half a coin out. Decide the rule for "exactly half" before the argument starts.
+- **Minimal example:**
+
+  ```ts
+  scale(kobo(5), 1, 2); // 2.5 kobo -> 3   (half away from zero)
+  scale(kobo(-5), 1, 2); // -2.5 kobo -> -3
+  percentOf(kobo(1_000_000), 1050); // 10.50% of 10,000.00 -> 105_000, exact
+  ```
+
+- **Gotchas:** Round once, at the end, not after each step. Multiply before you divide, and do the multiply in `bigint` so it cannot overflow 2^53 unnoticed. `-0` is a real JavaScript value that breaks `Object.is` and prints oddly. Half away from zero rounds ties up in size, so over millions of roundings it drifts slightly upward; banker's rounding (half to even) cancels that drift but is harder to explain. Whatever you pick, write it down and test the ties.
+- **Interview questions:** Why not `Math.round(x * 0.105)`? What is the difference between half-up and half-even and when does it matter? How would you split ₦100.00 three ways?
