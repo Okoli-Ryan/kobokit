@@ -575,3 +575,17 @@ One entry per new concept. Template:
 
 - **Gotchas:** Rounding each share on its own can add up to the wrong total (3 x 33.33 is 99.99). Decide the tie-break (here: earlier index first) or output changes with array order. A zero weight must get zero. Negative totals need a sign rule. Property tests ("the shares always sum to the total") find cases you would not write by hand.
 - **Interview questions:** How would you split a fee across invoices so the invoices still add up? Why not give the leftover to the last item? When is an uneven split visible to a customer and does it matter?
+
+## Dates without `Date`: month keys from strings
+
+- **Analogy:** Reading the date off a printed receipt versus asking a clock in another city what day it is. The receipt says 2026-03-31 and that is the answer; the clock's answer depends on where it sits.
+- **Minimal example:**
+
+  ```ts
+  monthOf('2026-03-31'); // "2026-03", on any machine
+  monthOf('2026-02-30'); // throws: no such day
+  new Date('2026-03-31T23:30:00-05:00').getMonth(); // depends on the machine's timezone
+  ```
+
+- **Gotchas:** `new Date('2026-03-31')` is read as UTC midnight but printed in local time, so the month can flip. `Date` rolls `Feb 30` over to March instead of failing. Fixed-width `YYYY-MM` strings sort correctly as plain strings. Leap years: divisible by 4, except centuries, except every 400 years (2000 yes, 1900 no).
+- **Interview questions:** Why do date bugs appear only on some servers? When is a bank statement's "date" a date and when is it a timestamp? How would you test the 31st of a month?

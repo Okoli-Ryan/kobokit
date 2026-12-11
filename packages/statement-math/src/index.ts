@@ -11,3 +11,11 @@ export {
   type ReconcileProblem,
   type Reconciliation,
 } from './reconcile';
+export { compareMonths, monthOf, type MonthKey } from './months';
+export {
+  summariseByMonth,
+  UNCATEGORISED,
+  type CategoryTotal,
+  type MonthSummary,
+  type SummaryRow,
+} from './summary';
