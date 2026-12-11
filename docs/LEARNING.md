@@ -562,3 +562,16 @@ One entry per new concept. Template:
 
 - **Gotchas:** Round once, at the end, not after each step. Multiply before you divide, and do the multiply in `bigint` so it cannot overflow 2^53 unnoticed. `-0` is a real JavaScript value that breaks `Object.is` and prints oddly. Half away from zero rounds ties up in size, so over millions of roundings it drifts slightly upward; banker's rounding (half to even) cancels that drift but is harder to explain. Whatever you pick, write it down and test the ties.
 - **Interview questions:** Why not `Math.round(x * 0.105)`? What is the difference between half-up and half-even and when does it matter? How would you split ₦100.00 three ways?
+
+## Splitting money without losing a kobo (largest remainder)
+
+- **Analogy:** Sharing 10 sweets among 3 children. Give each 3, then 1 is left. Hand it to whoever was "closest to getting another" (the biggest leftover fraction), and write the tie-break down so it is fair and repeatable.
+- **Minimal example:**
+
+  ```ts
+  allocate(kobo(10_000), [1, 1, 1]); // [3334, 3333, 3333], adds to exactly 10_000
+  allocate(kobo(10_000), [1, 2]); //    [3333, 6667]
+  ```
+
+- **Gotchas:** Rounding each share on its own can add up to the wrong total (3 x 33.33 is 99.99). Decide the tie-break (here: earlier index first) or output changes with array order. A zero weight must get zero. Negative totals need a sign rule. Property tests ("the shares always sum to the total") find cases you would not write by hand.
+- **Interview questions:** How would you split a fee across invoices so the invoices still add up? Why not give the leftover to the last item? When is an uneven split visible to a customer and does it matter?
