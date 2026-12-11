@@ -46,6 +46,7 @@
   "devDependencies": {
     "@arethetypeswrong/cli": "catalog:",
     "@kobokit/eslint-config": "workspace:*",
+    "@kobokit/statement-generator": "workspace:*",
     "@kobokit/tsconfig": "workspace:*",
     "eslint": "catalog:",
     "fast-check": "^4.10.2",

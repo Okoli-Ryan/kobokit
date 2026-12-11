@@ -4,3 +4,10 @@ export { parseNaira } from './parse';
 export { add, average, divideRounded, negate, percentOf, scale, subtract, sum } from './arithmetic';
 export { allocate, splitEvenly } from './allocate';
 export { bps, formatBps, ratioBps, type BasisPoints } from './ratio';
+export {
+  reconcile,
+  type LedgerRow,
+  type ReconcileInput,
+  type ReconcileProblem,
+  type Reconciliation,
+} from './reconcile';
