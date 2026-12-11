@@ -48,6 +48,7 @@
     "@kobokit/eslint-config": "workspace:*",
     "@kobokit/tsconfig": "workspace:*",
     "eslint": "catalog:",
+    "fast-check": "^4.10.2",
     "publint": "catalog:",
     "tsdown": "catalog:",
     "typescript": "catalog:",
