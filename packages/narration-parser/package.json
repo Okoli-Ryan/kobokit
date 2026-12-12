@@ -1,7 +1,7 @@
 {
   "name": "@kobokit/narration-parser",
   "version": "0.0.0",
-  "description": "Parser for bank transaction narrations (placeholder).",
+  "description": "Rules-first parser for Nigerian-style bank transaction narrations, with an optional LLM fallback through a provider-neutral client.",
   "license": "MIT",
   "author": "Ugochukwu Okoli",
   "repository": {
@@ -41,16 +41,33 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "check-package": "publint && attw --pack ."
+    "check-package": "publint && attw --pack .",
+    "record-fixture": "node scripts/record-fixture.mjs",
+    "eval": "node scripts/eval.mjs"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "catalog:",
     "@kobokit/eslint-config": "workspace:*",
+    "@kobokit/statement-generator": "workspace:*",
     "@kobokit/tsconfig": "workspace:*",
+    "@types/node": "catalog:",
     "eslint": "catalog:",
+    "openai": "^7.55.0",
     "publint": "catalog:",
     "tsdown": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
-  }
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "keywords": [
+    "bank-statement",
+    "narration",
+    "transaction-categorisation",
+    "fintech",
+    "nigeria",
+    "llm",
+    "structured-output"
+  ]
 }
