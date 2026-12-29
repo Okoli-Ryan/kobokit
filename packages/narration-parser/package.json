@@ -1,6 +1,6 @@
 {
   "name": "@kobokit/narration-parser",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Rules-first parser for Nigerian-style bank transaction narrations, with an optional LLM fallback through a provider-neutral client.",
   "license": "MIT",
   "author": "Ugochukwu Okoli",

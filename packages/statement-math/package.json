@@ -1,6 +1,6 @@
 {
   "name": "@kobokit/statement-math",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Exact kobo-based money arithmetic for bank statements: parsing, rounding, allocation, ratios, reconciliation and monthly totals. No runtime dependencies.",
   "license": "MIT",
   "author": "Ugochukwu Okoli",
