@@ -1,6 +1,7 @@
 {
   "name": "@kobokit/pdf-source-viewer",
   "version": "0.0.0",
+  "private": true,
   "description": "React viewer that highlights the PDF source behind a parsed statement value (placeholder).",
   "license": "MIT",
   "author": "Ugochukwu Okoli",
