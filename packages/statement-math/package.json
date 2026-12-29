@@ -1,7 +1,7 @@
 {
   "name": "@kobokit/statement-math",
   "version": "0.0.0",
-  "description": "Exact arithmetic for bank statements (placeholder).",
+  "description": "Exact kobo-based money arithmetic for bank statements: parsing, rounding, allocation, ratios, reconciliation and monthly totals. No runtime dependencies.",
   "license": "MIT",
   "author": "Ugochukwu Okoli",
   "repository": {
@@ -46,11 +46,23 @@
   "devDependencies": {
     "@arethetypeswrong/cli": "catalog:",
     "@kobokit/eslint-config": "workspace:*",
+    "@kobokit/statement-generator": "workspace:*",
     "@kobokit/tsconfig": "workspace:*",
     "eslint": "catalog:",
+    "fast-check": "^4.10.2",
     "publint": "catalog:",
     "tsdown": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
-  }
+  },
+  "keywords": [
+    "bank-statement",
+    "money",
+    "kobo",
+    "naira",
+    "decimal",
+    "reconciliation",
+    "fintech",
+    "nigeria"
+  ]
 }
